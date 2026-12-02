@@ -2,3 +2,4 @@ requests
 ollama
 SpeechRecognition
 pyaudio
+pyttsx3
