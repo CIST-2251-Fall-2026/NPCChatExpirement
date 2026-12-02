@@ -21,6 +21,8 @@ def ask(user_text: str, direction: str = "You are a helpful assistant.") -> str:
     return reply
 
 def on_submit_clicked():
+    # disable the button    
+    submit_button.config(state="disabled")
 
     # build the prompt 
     text = conversation_entry.get("1.0", "end-1c")
@@ -35,6 +37,9 @@ def on_submit_clicked():
     conversation_log_entry.configure(state="disabled")
     conversation_entry.delete("1.0", END)
 
+    # reinable the button    
+    submit_button.config(state="normal")
+
 def audio_callback(recognizer, audio):
     # Runs in a background thread.
     try:
@@ -48,7 +53,6 @@ def audio_callback(recognizer, audio):
 
 def on_press(event):
     global stop_listening
-
     if stop_listening is None:
         print("Listening...")
         stop_listening = r.listen_in_background(
@@ -87,6 +91,7 @@ ppt_button.bind("<ButtonPress-1>", on_press)
 ppt_button.bind("<ButtonRelease-1>", on_release)
 
 
-ttk.Button(frm, text="Submit", command = on_submit_clicked).grid(column=1, row=7)
+submit_button = ttk.Button(frm, text="Submit", command = on_submit_clicked)
+submit_button.grid(column=1, row=7)
 ttk.Button(frm, text="Quit", command=root.destroy).grid(column=2, row=7)
 root.mainloop()
